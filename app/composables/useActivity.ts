@@ -1,4 +1,4 @@
-export default <T extends HTMLElement>(element: Ref<T | null>, timeout: number) => {
+export function useActivity<T extends HTMLElement>(element: Ref<T | null>, timeout: number) {
 
   const active        = ref(true);
   const inactiveSince = ref(0);

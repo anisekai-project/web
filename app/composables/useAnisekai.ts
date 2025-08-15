@@ -1,5 +1,6 @@
-import {DateTime}    from 'luxon';
-import * as Anisekai from '~/types/anisekai';
+import {DateTime}         from 'luxon';
+import {FetchError}       from 'ofetch';
+import type * as Anisekai from '~~/types/anisekai';
 
 export function useAnisekai() {
 
@@ -21,7 +22,7 @@ export function useAnisekai() {
 
   const token: Ref<Anisekai.Entities.Token | null> = computed(() => {
     if (accessToken.value == null) return null;
-    return JSON.parse(window.atob(accessToken.value.split('.')[1])) as Anisekai.Entities.Token;
+    return JSON.parse(window.atob(accessToken.value.split('.')[1] as string)) as Anisekai.Entities.Token;
   });
 
   const expiresSoon = computed(() => {
@@ -37,48 +38,47 @@ export function useAnisekai() {
     await router.push('/login');
   }
 
-  async function get<T extends object>(endpoint: string): Promise<Anisekai.Api.RequestResponse<T>> {
+  async function send<T extends object>(method: 'GET' | 'POST' | 'PATCH', endpoint: string, body: object | undefined = undefined): Promise<Anisekai.Api.RequestResponse<T>> {
     const url = endpoint.startsWith('http') ? endpoint : config.public.apiUrl + endpoint;
-    console.log(`[get()] Sending request to (${url})`);
+    console.log(`[${method}] Sending request to (${url})`);
 
     try {
       const response = await $fetch<T>(url, {
-        method:  'GET',
+        method:  method,
         headers: {
           Accept: 'application/json',
           ...(accessToken.value ? {Authorization: `Bearer ${accessToken.value}`} : {})
-        }
+        },
+        ...(method !== 'GET' ? body : {})
       });
       return {isSuccessful: true, data: response};
-    } catch (error: any) {
-      if (error?.data.status === 401) {
-        await clear();
+    } catch (error: unknown) {
+      if (error instanceof FetchError) {
+        if (error.statusCode === 401) {
+          await clear();
+        }
+        return {isSuccessful: false, error: error.data as Anisekai.Entities.SpringError};
       }
-      return {isSuccessful: false, error: error?.data as Anisekai.Entities.SpringError};
+
+      console.error('An unexpected error occurred:', error);
+      return {
+        isSuccessful: false,
+        error:        {
+                        timestamp: Date.now().toString(),
+                        status:    -1,
+                        error:     'An unexcepted error occurred',
+                        path:      endpoint
+                      } as Anisekai.Entities.SpringError
+      };
     }
   }
 
-  async function post<T extends object>(endpoint: string, body: any): Promise<Anisekai.Api.RequestResponse<T>> {
-    const url = endpoint.startsWith('http') ? endpoint : config.public.apiUrl + endpoint;
-    console.log(`[post()] Sending request to (${url})`);
+  async function get<T extends object>(endpoint: string): Promise<Anisekai.Api.RequestResponse<T>> {
+    return send('GET', endpoint);
+  }
 
-    try {
-      const response = await $fetch<T>(url, {
-        method:  'POST',
-        headers: {
-          'Accept':       'application/json',
-          'Content-Type': 'application/json',
-          ...(accessToken.value ? {Authorization: `Bearer ${accessToken.value}`} : {})
-        },
-        body
-      });
-      return {isSuccessful: true, data: response};
-    } catch (error: any) {
-      if (error?.data.status === 401) {
-        await clear();
-      }
-      return {isSuccessful: false, error: error?.data as Anisekai.Entities.SpringError};
-    }
+  async function post<T extends object>(endpoint: string, body: object): Promise<Anisekai.Api.RequestResponse<T>> {
+    return send('POST', endpoint, body);
   }
 
   async function raw(endpoint: string): Promise<Response> {
@@ -200,7 +200,7 @@ export function useAnisekai() {
     accessToken,
     user,
     clear,
-    api: {get, post, file},
+    api: {get, post, file, text},
     authenticate,
     checkToken
   };

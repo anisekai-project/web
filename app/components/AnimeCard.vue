@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import * as Anisekai from '~/types/anisekai';
+import type * as Anisekai from '~~/types/anisekai';
 
 const config = useRuntimeConfig();
 
@@ -25,12 +25,12 @@ const isIncomplete = computed(() => props.anime.state === 'INCOMPLETE');
 <template>
   <div class="anime" :class="{releasing: isReleasing, incomplete: isIncomplete}">
     <div class="meta" @click="toggle">
-      <img :src="image" :alt="anime.title"/>
+      <img :src="image" :alt="anime.title">
       <h3 class="title">{{ anime.title }}</h3>
       <span>{{ anime.episodes.length }} Épisode(s)</span>
     </div>
 
-    <div class="dropdown" v-if="state">
+    <div v-if="state" class="dropdown">
       <NuxtLink v-for="episode in anime.episodes" :key="episode.id" :href="toEpisodeLink(episode)">
         Épisode {{ episode.number }}
       </NuxtLink>

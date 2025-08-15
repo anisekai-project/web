@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 
 import {onClickOutside, until} from '@vueuse/core';
-import * as Anisekai from '~/types/anisekai';
+import type * as Anisekai      from '~~/types/anisekai';
 
 interface PlayerProps {
   mpd?: string | null,

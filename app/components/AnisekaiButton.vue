@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import * as Anisekai from '~/types/anisekai';
+import type * as Anisekai from '~~/types/anisekai';
 
 interface ButtonProperties {
   text: string

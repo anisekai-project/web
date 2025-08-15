@@ -1,9 +1,7 @@
 <template>
-  <UApp>
-    <NuxtLayout :name="layout">
-      <NuxtPage/>
-    </NuxtLayout>
-  </UApp>
+  <NuxtLayout :name="layout">
+    <NuxtPage/>
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">

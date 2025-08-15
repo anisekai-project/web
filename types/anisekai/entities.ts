@@ -45,10 +45,10 @@ export interface EpisodeDescriptor {
   download: string | null,
   anime: string,
   number: number
-  tracks: AnisekaiTrack[]
+  tracks: WebTrack[]
 }
 
-export interface AnisekaiTrack {
+export interface WebTrack {
   id: number,
   name: string,
   codec: string,

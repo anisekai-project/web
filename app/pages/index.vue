@@ -1,11 +1,11 @@
 <script setup lang="ts">
 
-import {useInfiniteScroll} from "@vueuse/core";
-import * as Anisekai from '~/types/anisekai'
+import {useInfiniteScroll} from '@vueuse/core';
+import type * as Anisekai  from '~~/types/anisekai';
 
-const animes: Ref<Anisekai.Entities.Anime[]> = ref([]);
-const memory: Ref<Anisekai.Entities.Anime[]> = ref([])
-const loading: Ref<boolean> = ref(true);
+const animes: Ref<Anisekai.Entities.Anime[]>           = ref([]);
+const memory: Ref<Anisekai.Entities.Anime[]>           = ref([]);
+const loading: Ref<boolean>                            = ref(true);
 const error: Ref<Anisekai.Entities.SpringError | null> = ref(null);
 
 const {api} = useAnisekai();
@@ -28,11 +28,10 @@ function loadMoreItems() {
   animes.value.push(...items);
 }
 
-const element = useTemplateRef<HTMLDivElement>('list');
 const container = useTemplateRef<HTMLDivElement>('scroll');
 
 useInfiniteScroll(container, () => loadMoreItems(), {
-  distance: 10,
+  distance:    10,
   canLoadMore: () => {
     return memory.value.length > 0;
   }
@@ -40,17 +39,17 @@ useInfiniteScroll(container, () => loadMoreItems(), {
 
 
 definePageMeta({
-  middleware: 'auth'
-})
+                 middleware: 'auth'
+               });
 </script>
 
 <template>
-  <div class="collection" ref="scroll">
+  <div ref="scroll" class="collection">
     <h1>Collection</h1>
 
-    <div class="items" v-if="!loading && !error" ref="list">
+    <div v-if="!loading && !error" class="items">
       <p class="notice">Les animes d'une même licence sont affichés dans l'ordre recommandé de visionnage.</p>
-      <anime v-for="anime in animes" :key="anime.id" :anime="anime"></anime>
+      <AnimeCard v-for="anime in animes" :key="anime.id" :anime="anime"/>
     </div>
 
     <div v-if="loading || memory?.length > 0" class="waiting">

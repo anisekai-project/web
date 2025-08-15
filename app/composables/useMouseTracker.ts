@@ -1,4 +1,4 @@
-export default <T extends HTMLElement>(element: Ref<T | null>): Ref<number> => {
+export function useMouseTracker<T extends HTMLElement>(element: Ref<T | null>): Ref<number> {
   const ratio: Ref<number> = ref(0);
 
   const updateRatio = (clientX: number) => {
@@ -31,4 +31,4 @@ export default <T extends HTMLElement>(element: Ref<T | null>): Ref<number> => {
   });
 
   return ratio;
-};
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import * as Anisekai                  from '~/types/anisekai';
+import type * as Anisekai             from '~~/types/anisekai';
 import type {RouteLocationNormalized} from '#vue-router';
 
 const route  = useRoute();
@@ -67,7 +67,7 @@ definePageMeta(
 
 <template>
   <div class="page">
-    <anisekai-player :mpd="mpd" :download="download" :tracks="tracks" :title="fullTitle"/>
+    <AnisekaiPlayer :mpd="mpd" :download="download" :tracks="tracks" :title="fullTitle"/>
     <section>
       <h1 v-if="title">{{ title }}</h1>
       <h3 v-if="episode">Épisode {{ episode }}</h3>

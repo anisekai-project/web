@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type {CSSProperties}                                     from 'vue';
-import * as Anisekai from '~~/types/anisekai';
-import {computed, inject, provide, ref, type Ref, withDefaults} from 'vue';
+import type * as Anisekai                                                           from '~~/types/anisekai';
+import {computed, type CSSProperties, inject, provide, ref, type Ref, withDefaults} from 'vue';
+import {FlexDirectionKey}                                                           from '~~/utils/shared';
 
 interface Props {
   /** The HTML tag to render. @default 'div' */

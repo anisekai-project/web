@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 
 const {authenticate} = useAnisekai();
-const router         = useRouter();
 
 const search                    = new URLSearchParams(window.location.search);
 const error: Ref<string | null> = ref(null);
@@ -21,8 +20,12 @@ if (search.has('code')) {
 <template>
   <h1>Hey!</h1>
   <p>Pour utiliser le site, il faut être connecté!</p>
-  <anisekai-button @click="authenticate(true)" left-icon="material-symbols:login-rounded" text="Se connecter"
-                   type="primary"/>
+  <AnisekaiButton
+      type="primary"
+      text="Se connecter"
+      left-icon="material-symbols:login-rounded"
+      @click="authenticate(true)"
+  />
   <pre v-if="error">{{ error }}</pre>
 </template>
 

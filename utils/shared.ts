@@ -1,4 +1,5 @@
-import * as Anisekai from '~/types/anisekai';
+import type * as Anisekai       from '../types/anisekai';
+import type {InjectionKey, Ref} from 'vue';
 
 export function formattedTime(time: number): string {
   const seconds = Math.floor(time); // Drop decimals fast

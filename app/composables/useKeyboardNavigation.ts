@@ -14,14 +14,14 @@ const isNavigationKey = (key: string): key is NavigationKey => [
 const noop     = () => {};
 const noopBool = () => false;
 
-export default (
+export function useKeyboardNavigation(
   type: NavigationType,
   count: Ref<number>,
   element: Ref<HTMLElement | null>,
   onConfirm: (shift: boolean) => void,
   onCancel: (shift: boolean) => void = noop,
   onTab: (shift: boolean) => boolean = noopBool
-) => {
+) {
   const index: Ref<number | null> = ref(null);
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -72,4 +72,4 @@ export default (
   };
 
   return {onKeyDown, onKeyUp, index};
-};
+}

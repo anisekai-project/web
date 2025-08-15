@@ -1,6 +1,6 @@
 const noop = () => true;
 
-export default (beforeOpen: () => boolean = noop, beforeClose: () => boolean = noop) => {
+export function useToggle(beforeOpen: () => boolean = noop, beforeClose: () => boolean = noop) {
 
   const state: Ref<boolean> = ref(false);
 

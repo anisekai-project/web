@@ -1,5 +1,5 @@
 import {type KeyFilter, onKeyStroke, useFullscreen, useMediaControls} from '@vueuse/core';
-import type {AnisekaiTrack}                                           from '~/types/api';
+import type * as Anisekai                                             from '~~/types/anisekai';
 import {watchOnce}                                                    from '@vueuse/shared';
 
 // Maybe I'll do a complete typing of it later.
@@ -9,9 +9,9 @@ interface SubtitleOctopus {
 
 function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
 
-  const octopus: Ref<SubtitleOctopus | null>   = ref(null);
-  const isAvailable                            = computed(() => octopus != null);
-  const activeTrack: Ref<AnisekaiTrack | null> = ref(null);
+  const octopus: Ref<SubtitleOctopus | null>                = ref(null);
+  const isAvailable                                         = computed(() => octopus != null);
+  const activeTrack: Ref<Anisekai.Entities.WebTrack | null> = ref(null);
 
   const {api} = useAnisekai();
 
@@ -22,7 +22,7 @@ function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
     }
   };
 
-  const useSubtitle = async (track: AnisekaiTrack | null) => {
+  const useSubtitle = async (track: Anisekai.Entities.WebTrack | null) => {
     if (!video.value) {
       console.error('SubtitleOctopus', 'useSubtitle()', 'Tried to load subtitles without the video element being ready.');
       return;
@@ -38,7 +38,7 @@ function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
       return;
     }
 
-    const subs = await api.file<string>(`/api/v3/library/subtitles/${track.id}`, true);
+    const subs = await api.text(`/api/v3/library/subtitles/${track.id}`);
 
     octopus.value = new SubtitlesOctopus(
       {
