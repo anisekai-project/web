@@ -1,18 +1,18 @@
 <script setup lang="ts">
 
-import type {Anime, SpringError} from "~/types/api";
 import {useInfiniteScroll} from "@vueuse/core";
+import * as Anisekai from '~/types/anisekai'
 
-const animes: Ref<Anime[]> = ref([]);
-const memory: Ref<Anime[]> = ref([])
+const animes: Ref<Anisekai.Entities.Anime[]> = ref([]);
+const memory: Ref<Anisekai.Entities.Anime[]> = ref([])
 const loading: Ref<boolean> = ref(true);
-const error: Ref<SpringError | null> = ref(null);
+const error: Ref<Anisekai.Entities.SpringError | null> = ref(null);
 
 const {api} = useAnisekai();
 
 onMounted(async () => {
 
-  const response = await api.get<Anime[]>('/api/v3/animes/watchable');
+  const response = await api.get<Anisekai.Entities.Anime[]>('/api/v3/animes/watchable');
 
   if (response.isSuccessful) {
     memory.value = response.data;
@@ -24,7 +24,7 @@ onMounted(async () => {
 });
 
 function loadMoreItems() {
-  const items: Anime[] = memory.value.splice(0, 20);
+  const items: Anisekai.Entities.Anime[] = memory.value.splice(0, 20);
   animes.value.push(...items);
 }
 

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-
-import type {Anime, Episode} from '~/types/api';
+import * as Anisekai from '~/types/anisekai';
 
 const config = useRuntimeConfig();
 
 interface AnimeProps {
-  anime: Anime,
+  anime: Anisekai.Entities.Anime,
   noLink?: boolean
 }
 
@@ -14,7 +13,7 @@ const props           = withDefaults(defineProps<AnimeProps>(), {
 });
 const {state, toggle} = useToggle();
 
-const toEpisodeLink = (episode: Episode) => props.noLink ? undefined : `/watch/${episode.id}`;
+const toEpisodeLink = (episode: Anisekai.Entities.Episode) => props.noLink ? undefined : `/watch/${episode.id}`;
 
 const image = computed(() => `${config.public.apiUrl}${props.anime.imageUrl}`);
 

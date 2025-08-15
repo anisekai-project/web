@@ -1,13 +1,11 @@
-import {DateTime}                                                 from 'luxon';
-import type {RequestResponse}                                     from '~/types/types';
-import type {ApiResponse, AuthResponse, SpringError, Token, User} from '~/types/api';
-
+import {DateTime}    from 'luxon';
+import * as Anisekai from '~/types/anisekai';
 
 export function useAnisekai() {
 
-  const router                 = useRouter();
-  const config                 = useRuntimeConfig();
-  const user: Ref<User | null> = useState('user', () => null);
+  const router                                   = useRouter();
+  const config                                   = useRuntimeConfig();
+  const user: Ref<Anisekai.Entities.User | null> = useState('user', () => null);
 
   const accessToken = useCookie('anisekai-access-token', {
     maxAge:   60 * 60 * 8,
@@ -21,9 +19,9 @@ export function useAnisekai() {
     secure:   false
   });
 
-  const token: Ref<Token | null> = computed(() => {
+  const token: Ref<Anisekai.Entities.Token | null> = computed(() => {
     if (accessToken.value == null) return null;
-    return JSON.parse(window.atob(accessToken.value.split('.')[1])) as Token;
+    return JSON.parse(window.atob(accessToken.value.split('.')[1])) as Anisekai.Entities.Token;
   });
 
   const expiresSoon = computed(() => {
@@ -39,7 +37,7 @@ export function useAnisekai() {
     await router.push('/login');
   }
 
-  async function get<T extends ApiResponse>(endpoint: string): Promise<RequestResponse<T>> {
+  async function get<T extends object>(endpoint: string): Promise<Anisekai.Api.RequestResponse<T>> {
     const url = endpoint.startsWith('http') ? endpoint : config.public.apiUrl + endpoint;
     console.log(`[get()] Sending request to (${url})`);
 
@@ -56,11 +54,11 @@ export function useAnisekai() {
       if (error?.data.status === 401) {
         await clear();
       }
-      return {isSuccessful: false, error: error?.data as SpringError};
+      return {isSuccessful: false, error: error?.data as Anisekai.Entities.SpringError};
     }
   }
 
-  async function post<T extends ApiResponse>(endpoint: string, body: any): Promise<RequestResponse<T>> {
+  async function post<T extends object>(endpoint: string, body: any): Promise<Anisekai.Api.RequestResponse<T>> {
     const url = endpoint.startsWith('http') ? endpoint : config.public.apiUrl + endpoint;
     console.log(`[post()] Sending request to (${url})`);
 
@@ -79,11 +77,11 @@ export function useAnisekai() {
       if (error?.data.status === 401) {
         await clear();
       }
-      return {isSuccessful: false, error: error?.data as SpringError};
+      return {isSuccessful: false, error: error?.data as Anisekai.Entities.SpringError};
     }
   }
 
-  async function file(endpoint: string, asText: boolean = false): Promise<Blob | string> {
+  async function raw(endpoint: string): Promise<Response> {
     const url = endpoint.startsWith('http') ? endpoint : config.public.apiUrl + endpoint;
     console.log(`[file()] Sending request to (${url})`);
 
@@ -98,8 +96,15 @@ export function useAnisekai() {
     if (!response.ok) {
       throw new Error(`Download failed with status ${response.status}`);
     }
+    return response;
+  }
 
-    return asText ? await response.text() : await response.blob();
+  async function text(endpoint: string): Promise<string> {
+    return await (await raw(endpoint)).text();
+  }
+
+  async function file(endpoint: string): Promise<Blob> {
+    return await (await raw(endpoint)).blob();
   }
 
   async function authenticate(force?: boolean): Promise<boolean> {
@@ -125,7 +130,7 @@ export function useAnisekai() {
 
     console.log(`[authenticate()] Exchanging code (${key}) against a JWT token...`);
 
-    const response = await post<AuthResponse>('/api/v3/auth/code', {key});
+    const response = await post<Anisekai.Entities.AuthenticationResponse>('/api/v3/auth/code', {key});
 
     if (response.isSuccessful) {
       console.log(`[authenticate()] Obtained tokens !`);
@@ -140,7 +145,7 @@ export function useAnisekai() {
   }
 
   async function getUserData(): Promise<void> {
-    const response = await get<User>('/api/v3/auth/me');
+    const response = await get<Anisekai.Entities.User>('/api/v3/auth/me');
     if (response.isSuccessful) {
       user.value = response.data;
       console.log(`[getUserData()] Welcome, ${response.data.username}!`);
@@ -154,7 +159,7 @@ export function useAnisekai() {
       console.log(`[doTokenRefresh()] No refresh token to get new token.`);
       return false;
     }
-    const response = await post<AuthResponse>('/api/v3/auth/refresh', {key: refreshToken.value});
+    const response = await post<Anisekai.Entities.AuthenticationResponse>('/api/v3/auth/refresh', {key: refreshToken.value});
 
     if (response.isSuccessful) {
       accessToken.value  = response.data.accessToken;
@@ -178,7 +183,7 @@ export function useAnisekai() {
       console.log(`[checkToken()] Refreshing token...`);
       if (!await doTokenRefresh()) {
         console.log(`[checkToken()] Logging out...`);
-        await logout();
+        await clear();
         user.value = null;
         return false;
       }
@@ -195,8 +200,8 @@ export function useAnisekai() {
     accessToken,
     user,
     clear,
-    api: { get, post, file },
+    api: {get, post, file},
     authenticate,
     checkToken
-  }
+  };
 }

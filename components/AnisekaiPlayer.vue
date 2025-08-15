@@ -1,13 +1,12 @@
 <script lang="ts" setup>
 
 import {onClickOutside, until} from '@vueuse/core';
-import type {AnisekaiTrack}    from '~/types/api';
-import formattedDuration       from '~/utils/formattedDuration';
+import * as Anisekai from '~/types/anisekai';
 
 interface PlayerProps {
   mpd?: string | null,
   download?: string | null
-  tracks?: AnisekaiTrack[],
+  tracks?: Anisekai.Entities.AnisekaiTrack[],
   title?: string | null
 }
 
@@ -34,11 +33,11 @@ const subtitles = computed(() => {
 });
 
 const currentTimeFormatted = computed(() => {
-  return formattedDuration(media.controls.currentTime.value);
+  return formattedTime(media.controls.currentTime.value);
 });
 
 const totalTimeFormatted = computed(() => {
-  return formattedDuration(media.controls.duration.value);
+  return formattedTime(media.controls.duration.value);
 });
 
 watch([media.controls.playing, settings.state, media.controls.ended], () => {
@@ -85,8 +84,7 @@ const toggleFullscreen = () => {
   media.fullscreen.toggle();
 
   if (media.fullscreen.isFullscreen) {
-    // Shhhht, this one exists on some phones!
-    if (screen.orientation.lock) {
+    if ('lock' in screen.orientation && typeof screen.orientation.lock === 'function') {
       screen.orientation.lock('landscape');
     }
   } else {

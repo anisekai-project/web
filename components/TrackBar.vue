@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 
-import type {ColorScheme} from '~/types/types';
+import * as Anisekai from '~/types/anisekai';
 import {useCssVar}        from '@vueuse/core';
 
 interface TrackBarProps {
   modelValue: number,
-  color?: ColorScheme,
+  color?: Anisekai.Types.ColorScheme,
   minimum?: number
   maximum?: number,
   immediate?: boolean,

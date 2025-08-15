@@ -1,10 +1,3 @@
-export interface ApiResponse {}
-
-export interface AuthResponse extends ApiResponse {
-  accessToken: string,
-  refreshToken: string
-}
-
 export interface Token {
   iss: string,
   sub: string,
@@ -13,6 +6,11 @@ export interface Token {
   iat: number,
   jti: string,
   role: string,
+}
+
+export interface AuthenticationResponse {
+  accessToken: string;
+  refreshToken: string;
 }
 
 export interface User {
@@ -26,7 +24,7 @@ export interface User {
   guest: boolean
 }
 
-export interface Anime extends ApiResponse {
+export interface Anime {
   id: number,
   group: string,
   order: number,
@@ -42,11 +40,11 @@ export interface Episode {
   number: number
 }
 
-export interface EpisodeDescriptor extends ApiResponse {
+export interface EpisodeDescriptor {
   mpd: string,
   download: string | null,
   anime: string,
-  number: int
+  number: number
   tracks: AnisekaiTrack[]
 }
 

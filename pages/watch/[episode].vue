@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import type {EpisodeDescriptor}       from '~/types/api';
+import * as Anisekai                  from '~/types/anisekai';
 import type {RouteLocationNormalized} from '#vue-router';
 
 const route  = useRoute();
@@ -12,8 +12,8 @@ const routeValidator = (route: RouteLocationNormalized): boolean => {
   return route.params.episode !== null && !isNaN(Number(route.params.episode));
 };
 
-const retrieveEpisodeDescriptor: () => Promise<EpisodeDescriptor | null> = async () => {
-  const response = await api.get<EpisodeDescriptor>(`/api/v3/episodes/${route.params.episode}/descriptor`);
+const retrieveEpisodeDescriptor: () => Promise<Anisekai.Entities.EpisodeDescriptor | null> = async () => {
+  const response = await api.get<Anisekai.Entities.EpisodeDescriptor>(`/api/v3/episodes/${route.params.episode}/descriptor`);
 
   if (response.isSuccessful) {
     return response.data;
@@ -23,7 +23,7 @@ const retrieveEpisodeDescriptor: () => Promise<EpisodeDescriptor | null> = async
   return null;
 };
 
-const descriptor: Ref<EpisodeDescriptor | null> = ref(null);
+const descriptor: Ref<Anisekai.Entities.EpisodeDescriptor | null> = ref(null);
 
 const mpd = computed(() => {
   if (descriptor.value) {

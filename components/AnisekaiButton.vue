@@ -1,10 +1,9 @@
 <script lang="ts" setup>
-
-import type {ColorScheme} from "~/types/types";
+import * as Anisekai from '~/types/anisekai';
 
 interface ButtonProperties {
   text: string
-  type?: ColorScheme,
+  type?: Anisekai.Types.ColorScheme,
   leftIcon?: string | null,
   rightIcon?: string | null
 }
