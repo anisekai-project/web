@@ -28,7 +28,7 @@
     "@vite-pwa/nuxt": "1.0.4",
     "eslint": "^9.0.0",
     "luxon": "^3.7.1",
-    "nuxt": "^3.17.6",
+    "nuxt": "^3.19.0",
     "shaka-player": "^4.15.6",
     "vue": "^3.5.17",
     "vue-router": "^4.5.1"
