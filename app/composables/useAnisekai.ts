@@ -30,12 +30,17 @@ export function useAnisekai() {
     return (token.value.exp - DateTime.now().toSeconds()) < 60;
   });
 
-  async function clear() {
-    console.log('[clear()] Clearing cookies...');
-    accessToken.value  = null;
-    refreshToken.value = null;
-    console.log('[clear()] Redirecting to (/login)...');
-    await router.push('/login');
+  async function clear(redirect: boolean = true) {
+    if (accessToken.value || refreshToken.value) {
+      console.log('[clear()] Clearing cookies...');
+      accessToken.value  = null;
+      refreshToken.value = null;
+    }
+
+    if (redirect) {
+      console.log('[clear()] Redirecting to (/login)...');
+      await router.push('/login');
+    }
   }
 
   async function send<T extends object>(method: 'GET' | 'POST' | 'PATCH', endpoint: string, body: object | undefined = undefined): Promise<Anisekai.Api.RequestResponse<T>> {
@@ -175,7 +180,7 @@ export function useAnisekai() {
   async function checkToken(): Promise<boolean> {
     console.log(`[checkToken()] Checking token...`);
     if (refreshToken.value == null) {
-      await clear();
+      await clear(false);
       return false;
     }
 
@@ -183,7 +188,7 @@ export function useAnisekai() {
       console.log(`[checkToken()] Refreshing token...`);
       if (!await doTokenRefresh()) {
         console.log(`[checkToken()] Logging out...`);
-        await clear();
+        await clear(false);
         user.value = null;
         return false;
       }

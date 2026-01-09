@@ -58,11 +58,7 @@ onMounted(async () => {
   }
 });
 
-definePageMeta(
-    {
-      validate:   routeValidator,
-      middleware: 'auth'
-    });
+definePageMeta({validate: routeValidator});
 </script>
 
 <template>

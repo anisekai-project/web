@@ -33,8 +33,6 @@ useInfiniteScroll(container, () => loadMoreItems(), {
     return memory.value.length > 0;
   }
 });
-
-definePageMeta({middleware: 'auth'});
 </script>
 
 <template>
