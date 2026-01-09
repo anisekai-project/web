@@ -18,24 +18,24 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxt/eslint": "1.8.0",
-    "@nuxt/fonts": "0.11.4",
-    "@nuxt/icon": "2.0.0",
-    "@nuxt/image": "1.11.0",
-    "@nuxt/scripts": "0.11.10",
+    "@nuxt/eslint":   "1.12.1",
+    "@nuxt/fonts":    "0.12.1",
+    "@nuxt/icon":     "2.2.0",
+    "@nuxt/image":    "2.0.0",
+    "@nuxt/scripts":  "0.13.2",
     "@nuxtjs/google-fonts": "3.2.0",
-    "@unhead/vue": "^2.0.14",
-    "@vite-pwa/nuxt": "1.0.4",
-    "eslint": "^9.33.0",
-    "luxon": "^3.7.1",
-    "nuxt": "^4.0.3",
-    "shaka-player": "^4.15.10",
-    "vue": "^3.5.18",
-    "vue-router": "^4.5.1"
+    "@unhead/vue":    "^2.1.1",
+    "@vite-pwa/nuxt": "1.1.0",
+    "eslint":         "^9.39.2",
+    "luxon":          "^3.7.2",
+    "nuxt":           "^4.2.2",
+    "shaka-player":   "^4.16.13",
+    "vue":            "^3.5.26",
+    "vue-router":     "^4.6.4"
   },
   "devDependencies": {
     "@types/luxon": "^3.7.1",
-    "sass": "^1.90.0"
+    "sass": "^1.97.2"
   },
   "packageManager": "yarn@4.9.2"
 }
