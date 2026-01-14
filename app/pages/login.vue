@@ -1,37 +1,30 @@
+<!-- website/app/pages/login.vue -->
 <script lang="ts" setup>
+const {login} = useAuthenticationManager();
+const router  = useRouter();
+const error   = ref<string | null>(null);
 
-const {authenticate} = useAnisekai();
-
-const search                    = new URLSearchParams(window.location.search);
-const error: Ref<string | null> = ref(null);
-
-if (search.has('code')) {
-
-  try {
-    if (await authenticate()) {
-      const router = useRouter();
-      router.push('/');
+onMounted(async () => {
+  const search = new URLSearchParams(window.location.search);
+  if (search.has('code')) {
+    const success = await login();
+    if (success) {
+      // Clear the query params to prevent re-triggering on accidental re-mounts
+      await router.replace('/');
+    } else {
+      error.value = 'Authentication failed. The code may have expired.';
     }
-  } catch (e) {
-    error.value = JSON.stringify(e, null, 2);
   }
-}
+});
 </script>
+
 <template>
   <h1>Hey!</h1>
-  <p>Pour utiliser le site, il faut être connecté!</p>
+  <p>Please log in to continue.</p>
   <AnisekaiButton
       type="primary"
-      text="Se connecter"
-      left-icon="material-symbols:login-rounded"
-      @click="authenticate(true)"
+      text="Login with Discord"
+      @click="login(true)"
   />
-  <pre v-if="error">{{ error }}</pre>
+  <pre v-if="error" class="scheme-red">{{ error }}</pre>
 </template>
-
-<style scoped>
-h1 {
-  text-align: center;
-  width:      50%
-}
-</style>

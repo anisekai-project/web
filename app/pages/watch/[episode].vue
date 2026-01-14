@@ -2,10 +2,11 @@
 
 import type * as Anisekai             from '~~/types/anisekai';
 import type {RouteLocationNormalized} from '#vue-router';
+import {EpisodeDescriptor}            from '~~/types/anisekai/entities';
 
 const route  = useRoute();
 const router = useRouter();
-const {api}  = useAnisekai();
+const client = useTypedClient(EpisodeDescriptor);
 const config = useRuntimeConfig();
 
 const routeValidator = (route: RouteLocationNormalized): boolean => {
@@ -13,7 +14,7 @@ const routeValidator = (route: RouteLocationNormalized): boolean => {
 };
 
 const retrieveEpisodeDescriptor: () => Promise<Anisekai.Entities.EpisodeDescriptor | null> = async () => {
-  const response = await api.get<Anisekai.Entities.EpisodeDescriptor>(`/api/v3/episodes/${route.params.episode}/descriptor`);
+  const response = await client<ResponseKind.Object>('GET', `/api/v3/episodes/${route.params.episode}/descriptor`);
 
   if (response.isSuccessful) {
     return response.data;
@@ -51,7 +52,7 @@ onMounted(async () => {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata(
         {
-          title:  title.value,
+          title: title.value ? `Anime (${title.value})` : 'Anime (unknown id)',
           artist: `Épisode ${episode.value}`,
           album:  'Anisekai'
         });

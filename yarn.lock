@@ -5496,6 +5496,7 @@ __metadata:
     "@types/luxon": "npm:^3.7.1"
     "@unhead/vue": "npm:^2.1.1"
     "@vite-pwa/nuxt": "npm:1.1.0"
+    "@vueuse/core": "npm:^14.1.0"
     eslint: "npm:^9.39.2"
     luxon: "npm:^3.7.2"
     nuxt: "npm:^4.2.2"
@@ -5503,6 +5504,7 @@ __metadata:
     shaka-player: "npm:^4.16.13"
     vue: "npm:^3.5.26"
     vue-router: "npm:^4.6.4"
+    zod: "npm:^4.3.5"
   languageName: unknown
   linkType: soft
 
@@ -14831,5 +14833,12 @@ __metadata:
     compress-commons: "npm:^6.0.2"
     readable-stream: "npm:^4.0.0"
   checksum: 10c0/50f2fb30327fb9d09879abf7ae2493705313adf403e794b030151aaae00009162419d60d0519e807673ec04d442e140c8879ca14314df0a0192de3b233e8f28b
+  languageName: node
+  linkType: hard
+
+"zod@npm:^4.3.5":
+  version: 4.3.5
+  resolution: "zod@npm:4.3.5"
+  checksum: 10c0/5a2db7e59177a3d7e202543f5136cb87b97b047b77c8a3d824098d3fa8b80d3aa40a0a5f296965c3b82dfdccdd05dbbfacce91347f16a39c675680fd7b1ab109
   languageName: node
   linkType: hard

@@ -1,65 +1,47 @@
-export interface Token {
-  iss: string,
-  sub: string,
-  exp: number,
-  nbf: number,
-  iat: number,
-  jti: string,
-  role: string,
+import {z} from 'zod';
+
+export enum AnimeState {
+    COMPLETE   = 'COMPLETE',
+    INCOMPLETE = 'INCOMPLETE',
+    RELEASING  = 'RELEASING'
 }
 
-export interface AuthenticationResponse {
-  accessToken: string;
-  refreshToken: string;
-}
+export const Episode = z.object({id: z.number().nullable(), number: z.number()});
+export type  Episode = z.infer<typeof Episode>
 
-export interface User {
-  id: string,
-  username: string,
-  nickname: string | null,
-  avatarUrl: string | null,
-  emote: string | null,
-  active: boolean,
-  administrator: boolean,
-  guest: boolean
-}
+export const Anime = z.object(
+  {
+      id:       z.number(),
+      group:    z.string(),
+      order:    z.number(),
+      title:    z.string(),
+      url:      z.url(),
+      state:    z.enum(AnimeState),
+      imageUrl: z.string(),
+      episodes: z.array(Episode)
+  }
+);
+export type  Anime = z.infer<typeof Anime>;
 
-export interface Anime {
-  id: number,
-  group: string,
-  order: number,
-  title: string,
-  url: string,
-  state: 'COMPLETE' | 'INCOMPLETE' | 'RELEASING',
-  imageUrl: string,
-  episodes: Episode[]
-}
+export const WebTrack = z.object(
+  {
+      id:          z.number(),
+      name:        z.string(),
+      codec:       z.string(),
+      type:        z.string(),
+      language:    z.string().nullable(),
+      disposition: z.array(z.string())
+  }
+);
+export type  WebTrack = z.infer<typeof WebTrack>;
 
-export interface Episode {
-  id: number,
-  number: number
-}
-
-export interface EpisodeDescriptor {
-  mpd: string,
-  download: string | null,
-  anime: string,
-  number: number
-  tracks: WebTrack[]
-}
-
-export interface WebTrack {
-  id: number,
-  name: string,
-  codec: string,
-  type: string,
-  language: string | null,
-  dispositions: string[]
-}
-
-export interface SpringError {
-  timestamp: string,
-  status: number,
-  error: string,
-  path: string
-}
+export const EpisodeDescriptor = z.object(
+  {
+      mpd:      z.string(),
+      download: z.string().nullable(),
+      anime:    z.number(),
+      number:   z.number(),
+      tracks:   z.array(WebTrack)
+  }
+);
+export type  EpisodeDescriptor = z.infer<typeof EpisodeDescriptor>;

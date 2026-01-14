@@ -5,6 +5,10 @@
 </template>
 
 <script setup lang="ts">
-const {user} = useAnisekai();
-const layout = computed(() => user.value ? 'logged' : 'default');
+const {profile} = useAuthenticationManager();
+const layout    = computed(() => profile.value ? 'logged' : 'default');
+
+watch(profile, value => {
+  if (!value) navigateTo('/login');
+});
 </script>

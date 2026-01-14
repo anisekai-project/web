@@ -13,8 +13,6 @@ function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
   const isAvailable                                         = computed(() => octopus != null);
   const activeTrack: Ref<Anisekai.Entities.WebTrack | null> = ref(null);
 
-  const {api} = useAnisekai();
-
   const dispose = () => {
     if (octopus.value) {
       octopus.value.dispose();
@@ -38,12 +36,13 @@ function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
       return;
     }
 
-    const subs = await api.text(`/api/v3/library/subtitles/${track.id}`);
+    // const subs = await api.text(`/api/v3/library/subtitles/${track.id}`);
+    console.warn('Subtitle not loaded: WIP');
 
     octopus.value = new SubtitlesOctopus(
       {
-        video:           video.value,
-        subContent:      subs,
+        video: video.value,
+        //subContent:      subs,
         fonts:           ['/assets/fonts/trebuc.ttf'],
         workerUrl:       '/lib/subtitles-octopus/subtitles-octopus-worker.js',
         legacyWorkerUrl: '/lib/subtitles-octopus/subtitles-octopus-worker-legacy.js',
@@ -62,7 +61,7 @@ function useSubtitleOctopus(video: Ref<HTMLMediaElement | null>) {
 
 function useShaka(video: Ref<HTMLMediaElement | null>) {
 
-  const {accessToken} = useAnisekai();
+  const accessToken = useAccessToken();
 
   const instance: Ref<shaka.Player | null>          = ref(null);
   const ready: Ref<boolean>                         = ref(false);

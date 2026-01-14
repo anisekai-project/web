@@ -16,6 +16,10 @@ export default defineNuxtConfig(
       }
     },
 
+    imports: {
+      dirs: ['composables/**']
+    },
+
 
     modules: [
       '@nuxt/eslint',
@@ -29,20 +33,10 @@ export default defineNuxtConfig(
 
     runtimeConfig: {
       public: {
-        apiUrl:   '',
-        loginUrl: ''
-      }
-    },
-
-    vite: {
-      server: {
-        proxy: {
-          '/api/v3': {
-            target:       'http://192.168.1.20:8080',
-            changeOrigin: true,
-            rewrite:      (path: string) => path.replace(/^\/api\/v3/, '/api/v3')
-          }
-        }
+        apiUrl:             '',
+        discordClientId:    '',
+        discordScope:       '',
+        discordRedirectUrl: ''
       }
     },
 

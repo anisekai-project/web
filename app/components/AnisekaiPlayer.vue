@@ -1,12 +1,13 @@
 <script lang="ts" setup>
 
 import {onClickOutside, until} from '@vueuse/core';
-import type * as Anisekai      from '~~/types/anisekai';
+import type {WebTrack}         from '~~/types/anisekai/entities';
+import {formattedTime}         from '~~/utils/shared';
 
 interface PlayerProps {
   mpd?: string | null,
   download?: string | null
-  tracks?: Anisekai.Entities.AnisekaiTrack[],
+  tracks?: WebTrack[],
   title?: string | null
 }
 
@@ -25,7 +26,6 @@ const settingsButtonElement = useTemplateRef<HTMLButtonElement>('settingsButtonE
 const media                 = useMediaPlayer(playerElement, videoElement);
 const settings              = useToggle();
 const loaded                = ref(false);
-const {api}                 = useAnisekai();
 
 // Computed
 const subtitles = computed(() => {
@@ -57,7 +57,7 @@ const loadPlayer = async () => {
   await media.playUrl(props.mpd);
 
   if (subtitles.value.length) {
-    const sub = subtitles.value[0];
+    const sub = subtitles.value[0]!;
     await media.octopus.useSubtitle(sub);
   }
 
@@ -94,17 +94,7 @@ const toggleFullscreen = () => {
 
 const downloadFile = async () => {
   if (!props.download || !props.title) return;
-  const blob = await api.file(props.download);
-
-  const url       = URL.createObjectURL(blob);
-  const a         = document.createElement('a');
-  a.href          = url;
-  a.download      = `${props.title}.mkv`;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  alert('Fonctionnalité temporairement indisponible.');
 };
 
 function isMobileDevice(): boolean {

@@ -1,24 +1,20 @@
 <script setup lang="ts">
 import type * as Anisekai from '~~/types/anisekai';
+import {AnimeState}       from '~~/types/anisekai/entities';
 
 const config = useRuntimeConfig();
 
 interface AnimeProps {
-  anime: Anisekai.Entities.Anime,
-  noLink?: boolean
+  anime: Anisekai.Entities.Anime;
 }
 
-const props           = withDefaults(defineProps<AnimeProps>(), {
-  noLink: false
-});
+const props = defineProps<AnimeProps>();
 const {state, toggle} = useToggle();
-
-const toEpisodeLink = (episode: Anisekai.Entities.Episode) => props.noLink ? undefined : `/watch/${episode.id}`;
 
 const image = computed(() => `${config.public.apiUrl}${props.anime.imageUrl}`);
 
-const isReleasing  = computed(() => props.anime.state === 'RELEASING');
-const isIncomplete = computed(() => props.anime.state === 'INCOMPLETE');
+const isReleasing  = computed(() => props.anime.state === AnimeState.RELEASING);
+const isIncomplete = computed(() => props.anime.state === AnimeState.INCOMPLETE);
 
 </script>
 
@@ -31,9 +27,14 @@ const isIncomplete = computed(() => props.anime.state === 'INCOMPLETE');
     </div>
 
     <div v-if="state" class="dropdown">
-      <NuxtLink v-for="episode in anime.episodes" :key="episode.id" :href="toEpisodeLink(episode)">
-        Épisode {{ episode.number }}
-      </NuxtLink>
+      <template v-for="episode in anime.episodes" :key="episode.number">
+        <NuxtLink v-if="episode.id" :href="`/watch/${episode.id}`">
+          Épisode {{ episode.number }}
+        </NuxtLink>
+        <span v-else>
+          Épisode {{ episode.number }}
+        </span>
+      </template>
     </div>
   </div>
 </template>
@@ -105,7 +106,7 @@ const isIncomplete = computed(() => props.anime.state === 'INCOMPLETE');
     display:        flex;
     flex-direction: column;
 
-    a {
+    a, span {
       padding:         8px 16px;
       color:           var(--scheme-muted-white);
       text-decoration: none;
