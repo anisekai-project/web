@@ -1,6 +1,7 @@
 const settings = {
   auth:         {
     login:      '/auth/login',
+    logout: '/auth/logout',
     validation: '/auth/validate',
     guest:      '/auth/guest',
     home:       '/'
@@ -12,7 +13,12 @@ export default defineNuxtRouteMiddleware(async to => {
   const logger = useAnisekaiLogger('middleware');
   logger.log('Navigating to', to.path);
 
-  const {profile, authenticate, fetchProfile} = useAuthenticationManager();
+  const {profile, authenticate, fetchProfile, logout} = useAuthenticationManager();
+
+  if (to.path === settings.auth.logout) {
+    await logout();
+    return navigateTo(settings.auth.login);
+  }
 
   if (!profile.value) {
     logger.log('Waiting for user profile...');

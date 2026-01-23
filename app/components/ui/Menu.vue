@@ -33,6 +33,10 @@ function toggleExposition() {
   }
 }
 
+async function doLogout() {
+  await navigateTo('/auth/logout');
+}
+
 const links: Ref<Link[]> = ref(LINKS);
 const activeLinks        = computed(() => links.value.filter(link => link.enabled));
 
@@ -61,11 +65,12 @@ const activeLinks        = computed(() => links.value.filter(link => link.enable
 
       <FlexContainer as="section" class="profile" gap="1em" horizontal-disposition="stretch">
         <img v-if="avatarUrl" class="avatar" :src="avatarUrl" alt="icon" @click.shift="toggleExposition"/>
-        <FlexContainer gap="0.25em" v-if="profile" grow>
-          <span class="display-name">{{ profile.nickname }}</span>
+        <FlexContainer gap="0.25em" v-if="profile" class="userinfo" grow>
+          <span class="display-name" :title="profile.nickname || undefined">{{ profile.nickname }}</span>
           <span class="username">@{{ profile.username }}</span>
           <span class="role">{{ role }}</span>
         </FlexContainer>
+        <IconButton icon="mdi:logout" class="logout" @click="doLogout"/>
       </FlexContainer>
     </FlexContainer>
   </FlexContainer>
@@ -110,7 +115,7 @@ const activeLinks        = computed(() => links.value.filter(link => link.enable
 nav {
   background-color: var(--scheme-background);
   border-right:     2px solid var(--scheme-highlight);
-  min-width:        350px;
+  width: 350px;
   align-content:    end;
 
   .menu {
@@ -156,6 +161,19 @@ nav {
     padding:          1em;
     background-color: var(--scheme-background-lowest);
 
+    .userinfo {
+      width: 0;
+    }
+
+    .logout {
+      color: var(--scheme-red);
+
+      &:hover {
+        color:            var(--scheme-white);
+        background-color: var(--scheme-muted-red)
+      }
+    }
+
     .avatar {
       width:         70px;
       height:        70px;
@@ -163,8 +181,11 @@ nav {
     }
 
     .display-name {
-      color:     var(--scheme-bright-white);
-      font-size: 1.5em;
+      color:         var(--scheme-bright-white);
+      font-size:     1.3em;
+      text-overflow: ellipsis;
+      overflow:      hidden;
+      text-wrap:     nowrap;
     }
 
     .username, .role {

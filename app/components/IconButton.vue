@@ -29,7 +29,8 @@ withDefaults(defineProps<Props>(), {size: '1em'});
   justify-content: center;
   cursor:          pointer;
 
-  transition:      background var(--scheme-transition-duration) var(--scheme-transition-function);
+  transition: background var(--scheme-transition-duration) var(--scheme-transition-function),
+              color var(--scheme-transition-duration) var(--scheme-transition-function);
 
   &[disabled] {
     cursor: default;
