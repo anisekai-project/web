@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import type * as Anisekai                                                           from '~~/types/anisekai';
 import {computed, type CSSProperties, inject, provide, ref, type Ref, withDefaults} from 'vue';
 import {FlexDirectionKey}                                                           from '~~/utils/shared';
+import type {FlexDirection, FlexDisposition} from '~~/types/design';
 
 interface Props {
-  /** The HTML tag to render. @default 'div' */
+  /** The HTML tag to render. */
   as?: string;
   /** Sets the space between child elements. e.g., '1rem', '8px'. */
   gap?: string;
-  /** The primary axis for arranging children. @default 'horizontal' */
-  direction?: Anisekai.Types.FlexDirection;
+  /** The primary axis for arranging children. */
+  direction?: FlexDirection;
   /** Defines positioning on the vertical (Y) axis. Is ignored if `center` is true. */
-  verticalDisposition?: Anisekai.Types.FlexDisposition;
+  verticalDisposition?: FlexDisposition;
   /** Defines positioning on the horizontal (X) axis. Is ignored if `center` is true. */
-  horizontalDisposition?: Anisekai.Types.FlexDisposition;
-  /** If true, centers children on both axes, overriding all disposition props. @default false */
+  horizontalDisposition?: FlexDisposition;
+  /** If true, centers children on both axes, overriding all disposition props. */
   center?: boolean;
+  /** If true, the element will expend on the main axis to take all free space */
+  grow?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -24,12 +26,13 @@ const props = withDefaults(defineProps<Props>(), {
   verticalDisposition:   undefined,
   horizontalDisposition: undefined,
   center:                false,
+  grow: false,
   gap:                   undefined
 });
 
 const parentDirection = inject(FlexDirectionKey, ref(undefined));
 
-const effectiveDirection = computed<Anisekai.Types.FlexDirection>(() => {
+const effectiveDirection = computed<FlexDirection>(() => {
   if (props.direction) {
     return props.direction;
   }
@@ -56,14 +59,15 @@ const effectiveVerticalDisposition = computed(() => {
 });
 
 const flexClasses = computed(() => {
-  const justifyContentValue = effectiveDirection.value === 'horizontal' ? effectiveHorizontalDisposition.value : effectiveVerticalDisposition.value;
-  const alignItemsValue     = effectiveDirection.value === 'horizontal' ? effectiveVerticalDisposition.value : effectiveHorizontalDisposition.value;
+  const alignItemsValue     = effectiveDirection.value === 'vertical' ? effectiveHorizontalDisposition.value : effectiveVerticalDisposition.value;
+  const justifyContentValue = effectiveDirection.value === 'vertical' ? effectiveVerticalDisposition.value : effectiveHorizontalDisposition.value;
 
   return {
     'flex-container':                          true,
     [`direction-${effectiveDirection.value}`]: true,
     [`justify-${justifyContentValue}`]:        true,
-    [`align-${alignItemsValue}`]:              true
+    [`align-${alignItemsValue}`]: true,
+    [`grow`]:                     props.grow
   };
 });
 
@@ -95,6 +99,10 @@ $disposition-map:         (
 .flex-container {
   display: flex;
   gap:     var(--flex-gap, 0);
+}
+
+.grow {
+  flex-grow: 1;
 }
 
 .direction-horizontal {

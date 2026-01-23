@@ -10,7 +10,6 @@ export default defineNuxtConfig(
       head: {
         title:  'Anisekai',
         script: [
-          {src: '/lib/shaka/shaka-player.compiled.js'},
           {src: '/lib/subtitles-octopus/subtitles-octopus.js'}
         ]
       }

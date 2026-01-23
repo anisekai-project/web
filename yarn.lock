@@ -4593,6 +4593,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node@npm:^25.0.10":
+  version: 25.0.10
+  resolution: "@types/node@npm:25.0.10"
+  dependencies:
+    undici-types: "npm:~7.16.0"
+  checksum: 10c0/9edc3c812b487c32c76eebac7c87acae1f69515a0bc3f6b545806d513eb9e918c3217bf751dc93da39f60e06bf1b0caa92258ef3a6dd6457124b2e761e54f61f
+  languageName: node
+  linkType: hard
+
 "@types/parse-path@npm:^7.0.0":
   version: 7.0.3
   resolution: "@types/parse-path@npm:7.0.3"
@@ -5494,6 +5503,7 @@ __metadata:
     "@nuxt/scripts": "npm:0.13.2"
     "@nuxtjs/google-fonts": "npm:3.2.0"
     "@types/luxon": "npm:^3.7.1"
+    "@types/node": "npm:^25.0.10"
     "@unhead/vue": "npm:^2.1.1"
     "@vite-pwa/nuxt": "npm:1.1.0"
     "@vueuse/core": "npm:^14.1.0"
@@ -5501,7 +5511,7 @@ __metadata:
     luxon: "npm:^3.7.2"
     nuxt: "npm:^4.2.2"
     sass: "npm:^1.97.2"
-    shaka-player: "npm:^4.16.13"
+    shaka-player: "npm:^4.16.14"
     vue: "npm:^3.5.26"
     vue-router: "npm:^4.6.4"
     zod: "npm:^4.3.5"
@@ -12397,10 +12407,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shaka-player@npm:^4.16.13":
-  version: 4.16.13
-  resolution: "shaka-player@npm:4.16.13"
-  checksum: 10c0/f5e55622b0d764af34d232291c229e3882de42af332a2407b4181439453037a79101057cdd9d478c1f22b2916027e3080033b61052a690e4c16a6c4844fd2945
+"shaka-player@npm:^4.16.14":
+  version: 4.16.14
+  resolution: "shaka-player@npm:4.16.14"
+  checksum: 10c0/84ec111e4ef312cb249529796adfc3ab43840a11fe660d1c7ee03b0523092e26109bdc7d9e6777838ac584942a6990d281cadfabe2b3f34ac0152d87c61a0340
   languageName: node
   linkType: hard
 
@@ -13387,6 +13397,13 @@ __metadata:
     magic-string: "npm:^0.30.17"
     unplugin: "npm:^2.1.0"
   checksum: 10c0/08d334fbe51ad4bad4c7b7cc5efec84e61b39ca44e20cda2750a37f20b8e122ed4ce525d6a152b4c463ca1545c38fb556049d8c4ee0299afba4fdb0057d711ee
+  languageName: node
+  linkType: hard
+
+"undici-types@npm:~7.16.0":
+  version: 7.16.0
+  resolution: "undici-types@npm:7.16.0"
+  checksum: 10c0/3033e2f2b5c9f1504bdc5934646cb54e37ecaca0f9249c983f7b1fc2e87c6d18399ebb05dc7fd5419e02b2e915f734d872a65da2e3eeed1813951c427d33cc9a
   languageName: node
   linkType: hard
 

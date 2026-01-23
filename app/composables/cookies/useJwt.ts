@@ -12,7 +12,7 @@ export type Token = {
 
 export function useJwt(name: string, maxAge: number) {
 
-  const cookie = useCookie(name, {maxAge, sameSite: 'strict', secure: false});
+  const cookie = useCookie(name, {maxAge, sameSite: 'lax', secure: false, domain: undefined});
   const now    = useNow({interval: 5000});
 
   const content = computed(() => {

@@ -1,10 +1,6 @@
-<script lang="ts" setup>
-
+<script setup lang="ts">
+definePageMeta({layout: 'logged'});
 </script>
-
 <template>
-  <div class="rooms">
-    <h1>Salles</h1>
-    <p>Cette fonctionnalité arrivera bientôt! (Promis)</p>
-  </div>
+  <UiUpcoming/>
 </template>

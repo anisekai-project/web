@@ -1,7 +1,8 @@
 {
   // https://nuxt.com/docs/guide/concepts/typescript
-  "files": [],
-  "references": [
+  "extends":         "./.nuxt/tsconfig.json",
+  "files":           [],
+  "references":      [
     {
       "path": "./.nuxt/tsconfig.app.json"
     },
@@ -14,5 +15,8 @@
     {
       "path": "./.nuxt/tsconfig.node.json"
     }
-  ]
+  ],
+  "compilerOptions": {
+    "typeRoots": ["./node_modules/@types", "./app/types"]
+  }
 }

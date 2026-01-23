@@ -97,6 +97,9 @@
   --scheme-muted-magenta-hover:    oklch(0.37 0.20000 301);
   --scheme-muted-cyan-hover:       oklch(0.65 0.15000 229);
   --scheme-muted-white-hover:      oklch(0.81 0.00000 0);
+
+  --scheme-transition-function: ease-in-out;
+  --scheme-transition-duration: .1s;
 }
 
 @font-face {
@@ -142,9 +145,25 @@ $colors: 'primary', 'highlight', 'black', 'red', 'green', 'yellow', 'blue', 'mag
 }
 
 * {
-  padding:    0;
-  margin:     0;
-  box-sizing: border-box;
+  padding:        0;
+  margin:         0;
+  box-sizing:     border-box;
+  vertical-align: bottom;
+}
+
+#__nuxt {
+  width:          100dvw;
+  height:         100dvh;
+  display:        flex;
+  flex-direction: column;
+  align-items:    stretch;
+
+  main {
+    position:   relative;
+    flex-grow:  1;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
 }
 
 html {
@@ -152,15 +171,17 @@ html {
   color:            var(--scheme-white);
 }
 
-h1 {
-  margin:        0 0 8px 0;
-  border-bottom: 2px solid var(--scheme-primary);
-  font-size:     2em;
-}
-
 .notice {
   background-color: var(--scheme-background-lightest);
   padding:          8px;
   text-align:       center;
   border-radius:    8px;
+}
+
+.libassjs-canvas-parent {
+  position: absolute !important;
+  top:      0;
+  left:     0;
+  right:    0;
+  bottom:   0;
 }

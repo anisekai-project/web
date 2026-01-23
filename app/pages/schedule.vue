@@ -1,10 +1,6 @@
-<script lang="ts" setup>
-
+<script setup lang="ts">
+definePageMeta({layout: 'logged'});
 </script>
-
 <template>
-  <div class="planning">
-    <h1>Planning</h1>
-    <p>Le planning n'est pas encore consultable sur le site!</p>
-  </div>
+  <UiUpcoming/>
 </template>

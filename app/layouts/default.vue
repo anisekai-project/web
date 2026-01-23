@@ -1,21 +1,19 @@
+<script setup lang="ts">
+</script>
 <template>
-  <div class="layout">
-    <slot/>
-  </div>
+  <FlexContainer grow>
+    <main>
+      <slot/>
+    </main>
+  </FlexContainer>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
 
-.layout {
+main {
   display:         flex;
-  flex-direction:  column;
-  align-items:     center;
   justify-content: center;
-  gap:             8px;
-
-  height:          100vh;
-  width:           100vw;
-  padding:         1em;
+  align-items: center;
 }
 
 </style>

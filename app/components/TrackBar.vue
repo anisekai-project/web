@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-
-import type * as Anisekai from '~~/types/anisekai';
 import {useCssVar}        from '@vueuse/core';
+import type {ColorScheme} from '~~/types/design';
 
 interface TrackBarProps {
   modelValue: number,
-  color?: Anisekai.Types.ColorScheme,
+  color?: ColorScheme,
   minimum?: number
   maximum?: number,
   immediate?: boolean,
@@ -82,11 +81,17 @@ function startDragging(event: MouseEvent | TouchEvent) {
 </script>
 
 <template>
-  <div ref="track-bar-element" class="track-bar" :class="classes">
+  <div
+      ref="track-bar-element"
+      class="track-bar"
+      :class="classes"
+      @mousedown="startDragging"
+      @touchstart="startDragging"
+  >
     <div v-if="!mini" class="content">
       <slot/>
     </div>
-    <div ref="bar-element" class="bar" @mousedown="startDragging" @touchstart="startDragging">
+    <div ref="bar-element" class="bar">
       <div class="progress"/>
     </div>
   </div>
