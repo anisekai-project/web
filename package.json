@@ -2,7 +2,7 @@
   "name": "anisekai-website",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Frontend project for Anisekai",
   "author": "alexpado",
   "license": "GPL-3.0",
