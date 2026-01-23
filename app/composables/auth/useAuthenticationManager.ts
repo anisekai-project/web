@@ -1,12 +1,8 @@
 // website/app/composables/auth/useAuthenticationManager.ts
 
 import {ApiResponse, AuthResponse, User} from '~/composables/auth/types';
-import {useApiExposer} from '~/composables/useApiExposer';
+import {useApiExposer}                   from '~/composables/useApiExposer';
 
-/**
- * Manages the authentication lifecycle, ensuring atomic operations
- * for token exchange and refreshing.
- */
 export type AuthenticationManager = {
   profile: Ref<User | null>;
   authenticate: (code: string) => Promise<boolean>;
@@ -18,10 +14,6 @@ export type AuthenticationManager = {
 
 let managerInstance: AuthenticationManager | null = null;
 
-/**
- * Creates a singleton-like authentication manager.
- * Uses promise-chaining to prevent race conditions during auth flows.
- */
 function createAuthenticationManager(): AuthenticationManager {
   const logger  = useAnisekaiLogger('authentication');
   const config  = useRuntimeConfig();

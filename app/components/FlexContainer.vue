@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {computed, type CSSProperties, inject, provide, ref, type Ref, withDefaults} from 'vue';
-import {FlexDirectionKey}                                                           from '~~/utils/shared';
+import {type CSSProperties, inject, provide} from 'vue';
+import {FlexDirectionKey}                    from '~~/utils/shared';
 import type {FlexDirection, FlexDisposition} from '~~/types/design';
 
 interface Props {

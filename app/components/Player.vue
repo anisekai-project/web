@@ -11,6 +11,7 @@ interface Props {
 
 const props   = withDefaults(defineProps<Props>(), {tracks: () => [], uiLock: false});
 const exposer = useApiExposer('player');
+const logger = useAnisekaiLogger('player');
 
 // region "Player Data"
 const htmlVideo  = useTemplateRef<HTMLVideoElement>('videoEl');
@@ -37,7 +38,6 @@ watch(shouldLockState, value => media.activity.lock.value = value, {immediate: t
 // endregion
 
 const loaded  = ref(false);
-const theater = ref(false);
 
 const subtitles = computed(() => props.tracks.filter(track => track.type === TrackType.SUBTITLE));
 
@@ -86,13 +86,17 @@ const togglePlayState = () => {
   focusPlayer();
 };
 
-const toggleFullscreen = () => {
+const toggleFullscreen = async () => {
   closeSettingPanel();
-  media.fullscreen.toggle();
+  await media.fullscreen.toggle();
 
-  if (media.fullscreen.isFullscreen) {
+  if (media.fullscreen.isFullscreen.value) {
     if ('lock' in screen.orientation && typeof screen.orientation.lock === 'function') {
-      screen.orientation.lock('landscape');
+      try {
+        await screen.orientation.lock('landscape');
+      } catch (e) {
+        logger.error('Unable to lock screen orientation. If you are on desktop, this is normal.', e);
+      }
     }
   } else {
     screen.orientation.unlock();
@@ -100,7 +104,7 @@ const toggleFullscreen = () => {
 };
 
 onMounted(async () => {
-  exposer.publish({theater});
+  exposer.publish({media});
 });
 
 watch(() => props.source, async () => {
@@ -122,7 +126,7 @@ const {perceivedVolume: volume}               = media;
 </script>
 
 <template>
-  <div ref="playerEl" class="player" :class="{active, theater}" @click="focusPlayer">
+  <div ref="playerEl" class="player" :class="{active}" @click="focusPlayer">
     <video v-show="media.shaka.isReady && source && loaded" ref="videoEl"/>
     <FlexContainer
         v-if="media.shaka.isReady && source && loaded"

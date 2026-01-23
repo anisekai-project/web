@@ -3,7 +3,6 @@ enum PlayerStorageKey {
   MUTED  = 'anisekai.player.muted'
 }
 
-
 export const PlayerSettingsService = {
   saveVolume(value: number): void {
     localStorage.setItem(PlayerStorageKey.VOLUME, value.toString());

@@ -2,12 +2,6 @@ import {type KeyFilter, onKeyStroke, useFullscreen, useMediaControls} from '@vue
 import {PlayerSettingsService}                                        from '~/services/PlayerSettingsService';
 import {isMobileDevice}                                               from '~/utils/DeviceUtils';
 
-/**
- * Orchestrates multiple media-related services into a single unified interface.
- *
- * @param container The wrapper element for fullscreen and keyboard scope.
- * @param video The native video element.
- */
 export function useMediaPlayer(
   container: Ref<HTMLDivElement | null>,
   video: Ref<HTMLVideoElement | null>
@@ -60,7 +54,6 @@ export function useMediaPlayer(
   watch(controls.muted, (val) => PlayerSettingsService.saveMuted(val));
 
   watch(perceivedVolume, (val) => {
-    console.log('PLAYER VOLUME', val, AudioMath.toExponential(val));
     controls.volume.value = AudioMath.toExponential(val);
     PlayerSettingsService.saveVolume(val);
   });

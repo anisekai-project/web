@@ -1,9 +1,5 @@
 import shaka from 'shaka-player';
 
-/**
- * A standalone wrapper for Shaka Player logic.
- * Decoupled from the framework to ensure stability and reusability.
- */
 export class ShakaPlayerService {
   private readonly player: shaka.Player;
   private readonly logger = useAnisekaiLogger('media::shaka-service');
@@ -13,9 +9,6 @@ export class ShakaPlayerService {
     this.configureNetworking();
   }
 
-  /**
-   * Initializes networking filters for the player instance.
-   */
   private configureNetworking(): void {
     const engine = this.player.getNetworkingEngine();
     if (engine) {
@@ -35,10 +28,6 @@ export class ShakaPlayerService {
     }
   }
 
-  /**
-   * Attaches the player to a physical HTMLVideoElement.
-   * @param video The native video element.
-   */
   public async attach(video: HTMLVideoElement): Promise<void> {
     try {
       await this.player.attach(video);

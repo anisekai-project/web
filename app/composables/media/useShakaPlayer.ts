@@ -11,9 +11,6 @@ export function useShakaPlayer(video: Ref<HTMLVideoElement | null>) {
 
   const activeAudioTrack = computed(() => audioTracks.value.find(track => track.active) ?? null);
 
-  /**
-   * Orchestrates the attachment of the service to the DOM element.
-   */
   const initializeAttachment = async (el: HTMLVideoElement) => {
     if (!service.value) return;
 
