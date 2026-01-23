@@ -6,10 +6,7 @@ RUN yarn install && yarn build
 
 FROM node:lts AS service
 
-ARG project="website"
-
 WORKDIR /app
-
-COPY --from=build /source/$project/.output .
+COPY --from=build /source/.output .
 
 ENTRYPOINT ["node", "server/index.mjs"]
