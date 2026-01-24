@@ -25,57 +25,22 @@ const avatarUrl = computed(() => {
   return `${profile.value.avatarUrl}?size=128`;
 });
 
-function installChii() {
-  const script = document.createElement('script');
-  script.id    = 'dev-mode-chii';
-  script.src   = config.public.chiiUrl;
-  document.body.append(script);
-}
 
-function enableDevMode() {
-
-  installChii();
-  shouldExpose.value  = true;
-  loggerEnabled.value = true;
-}
-
-function disableDevMode() {
-
-  const script = document.getElementById('dev-mode-chii');
-  if (script) script.remove();
-  shouldExpose.value  = false;
-  loggerEnabled.value = false;
-}
-
-onMounted(() => {
-  const script = document.getElementById('dev-mode-chii');
-  if (!script && shouldExpose.value) {
-    installChii();
-  }
-});
-
-function toggleDeveloperMode() {
-
+function toggleExposition() {
+  shouldExpose.value = !shouldExpose.value;
   if (shouldExpose.value) {
-    disableDevMode();
-    alert('Mode développeur désactivé.');
-    location.reload();
-    return;
+    console.log('Exposition enabled within the `anisekai` global object.');
+  } else {
+    console.log('Exposition disabled.');
   }
+}
 
-  const message = [
-    '🧪 ATTENTION !',
-    'Tu es sur le point d\'activer le mode développeur.',
-    '',
-    'Si tu ne sais pas ce que c\'est: Ne continue pas, cela ne te sera pas nécessaire.',
-    '',
-    'Si tu sais ce que tu fais, n\'oublie pas de le désactiver quand tu auras fini.',
-    '',
-    'Veux-tu activer le mode développeur ?'
-  ];
-
-  if (confirm(message.join('\n'))) {
-    enableDevMode();
+function toggleLogs() {
+  loggerEnabled.value = !loggerEnabled.value;
+  if (loggerEnabled.value) {
+    console.log('All log level will be shown.');
+  } else {
+    console.log('Only WARN and ERROR logs will be shown.');
   }
 }
 
@@ -110,7 +75,14 @@ const activeLinks        = computed(() => links.value.filter(link => link.enable
       </FlexContainer>
 
       <FlexContainer as="section" class="profile" gap="1em" horizontal-disposition="stretch">
-        <img v-if="avatarUrl" class="avatar" :src="avatarUrl" alt="icon" @dblclick="toggleDeveloperMode"/>
+        <img
+            v-if="avatarUrl"
+            class="avatar"
+            :src="avatarUrl"
+            alt="icon"
+            @dblclick.shift.exact="toggleExposition"
+            @dblclick.ctrl.exact="toggleLogs"
+        />
         <FlexContainer gap="0.25em" v-if="profile" class="userinfo" grow>
           <span class="display-name" :title="profile.nickname || undefined">{{ profile.nickname }}</span>
           <span class="username">@{{ profile.username }}</span>
