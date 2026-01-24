@@ -2,9 +2,11 @@
 import {useStorage}       from '@vueuse/core';
 import {type Link, LINKS} from '~/config/navigation';
 
-const logger    = useAnisekaiLogger('menu');
-const {profile} = useAuthenticationManager();
-const menu      = useMenu();
+const logger        = useAnisekaiLogger('menu');
+const {profile}     = useAuthenticationManager();
+const menu          = useMenu();
+const config        = useRuntimeConfig();
+const loggerEnabled = useStorage<boolean>('anisekai-logger-enabled', false);
 
 const iconSize = ref('24px');
 
@@ -23,13 +25,57 @@ const avatarUrl = computed(() => {
   return `${profile.value.avatarUrl}?size=128`;
 });
 
-function toggleExposition() {
-  shouldExpose.value = !shouldExpose.value;
+function installChii() {
+  const script = document.createElement('script');
+  script.id    = 'dev-mode-chii';
+  script.src   = config.public.chiiUrl;
+  document.body.append(script);
+}
+
+function enableDevMode() {
+
+  installChii();
+  shouldExpose.value  = true;
+  loggerEnabled.value = true;
+}
+
+function disableDevMode() {
+
+  const script = document.getElementById('dev-mode-chii');
+  if (script) script.remove();
+  shouldExpose.value  = false;
+  loggerEnabled.value = false;
+}
+
+onMounted(() => {
+  const script = document.getElementById('dev-mode-chii');
+  if (!script && shouldExpose.value) {
+    installChii();
+  }
+});
+
+function toggleDeveloperMode() {
 
   if (shouldExpose.value) {
-    logger.log('API Exposition enabled.');
-  } else {
-    logger.log('API Exposition disabled.');
+    disableDevMode();
+    alert('Mode développeur désactivé.');
+    location.reload();
+    return;
+  }
+
+  const message = [
+    '🧪 ATTENTION !',
+    'Tu es sur le point d\'activer le mode développeur.',
+    '',
+    'Si tu ne sais pas ce que c\'est: Ne continue pas, cela ne te sera pas nécessaire.',
+    '',
+    'Si tu sais ce que tu fais, n\'oublie pas de le désactiver quand tu auras fini.',
+    '',
+    'Veux-tu activer le mode développeur ?'
+  ];
+
+  if (confirm(message.join('\n'))) {
+    enableDevMode();
   }
 }
 
@@ -64,7 +110,7 @@ const activeLinks        = computed(() => links.value.filter(link => link.enable
       </FlexContainer>
 
       <FlexContainer as="section" class="profile" gap="1em" horizontal-disposition="stretch">
-        <img v-if="avatarUrl" class="avatar" :src="avatarUrl" alt="icon" @click.shift="toggleExposition"/>
+        <img v-if="avatarUrl" class="avatar" :src="avatarUrl" alt="icon" @dblclick="toggleDeveloperMode"/>
         <FlexContainer gap="0.25em" v-if="profile" class="userinfo" grow>
           <span class="display-name" :title="profile.nickname || undefined">{{ profile.nickname }}</span>
           <span class="username">@{{ profile.username }}</span>

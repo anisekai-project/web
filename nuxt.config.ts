@@ -35,7 +35,8 @@ export default defineNuxtConfig(
         apiUrl:             '',
         discordClientId:    '',
         discordScope:       '',
-        discordRedirectUrl: ''
+        discordRedirectUrl: '',
+        chiiUrl:            ''
       }
     },
 
