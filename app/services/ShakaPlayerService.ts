@@ -5,6 +5,7 @@ export class ShakaPlayerService {
   private readonly logger = useAnisekaiLogger('media::shaka-service');
 
   constructor() {
+    shaka.polyfill.installAll();
     this.player = new shaka.Player();
     this.configureNetworking();
   }
